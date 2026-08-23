@@ -1,0 +1,212 @@
+body {
+    background: #eef2f5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    font-family: Arial, sans-serif;
+}
+
+.card {
+    padding: 30px;
+    border-radius: 16px;
+    width: 500px;
+    max-width: 90%;
+}
+
+h2 {
+    text-align: center;
+    margin-top: 0;
+    color: #333;
+}
+
+label {
+    font-weight: bold;
+    font-size: 14px;
+    color: #555;
+    display: block;
+    margin-bottom: 5px;
+    margin-top: 15px;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #ccc;
+    border-radius: 8px;
+    font-size: 15px;
+    box-sizing: border-box;
+    transition: 0.3s;
+}
+
+input:focus,
+select:focus {
+    border-color: #007bff;
+    outline: none;
+}
+
+.tabs {
+    display: flex;
+    margin-top: 20px;
+    border-bottom: 2px solid #ddd;
+}
+
+.tab-btn {
+    flex: 1;
+    padding: 12px;
+    background: none;
+    border: none;
+    font-size: 16px;
+    font-weight: bold;
+    color: #888;
+    cursor: pointer;
+    transition: 0.3s;
+    outline: none;
+}
+
+.tab-btn:hover {
+    color: #333;
+}
+
+.tab-btn.active {
+    color: #007bff;
+    border-bottom: 3px solid #007bff;
+}
+
+.tab-content {
+    display: none;
+    padding-top: 10px;
+}
+
+.tab-content.active {
+    display: block;
+    animation: fadeIn 0.3s;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+.grupo-config {
+    display: flex;
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.grupo-config div {
+    flex: 1;
+}
+
+.btn-download {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    color: white;
+    margin-top: 20px;
+    transition: 0.2s;
+}
+
+.btn-video {
+    background: #007bff;
+}
+
+.btn-video:hover {
+    background: #0056b3;
+}
+
+.btn-audio {
+    background: #28a745;
+}
+
+.btn-audio:hover {
+    background: #218838;
+}
+
+#info-status {
+    margin-top: 20px;
+    font-weight: bold;
+    text-align: center;
+}
+
+#preview {
+    display: none;
+    margin-top: 10px;
+    text-align: center;
+}
+
+#preview img {
+    width: 80%;
+    border-radius: 8px;
+    object-fit: cover;
+    aspect-ratio: 16/9;
+}
+
+#preview h3 {
+    margin: 0;
+    font-size: 16px;
+    color: #222;
+}
+
+#overlay-download {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 9999;
+    justify-content: center;
+    align-items: center;
+    backdrop-filter: blur(1px);
+}
+
+.status-box {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    width: 90%;
+    max-width: 400px;
+    animation: fadeIn 0.3s;
+}
+
+.status-box h3 {
+    margin-top: 0;
+    color: #333;
+}
+
+#status-texto {
+    font-size: 16px;
+    font-weight: bold;
+    margin: 20px 0;
+}
+
+#btn-fechar-overlay {
+    display: none;
+    background: #333;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    font-size: 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#btn-fechar-overlay:hover {
+    background: #555;
+}

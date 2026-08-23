@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Download Vídeo do YouTube</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="card">
+        <h2>Download Vídeo do YouTube</h2>
+
+        <label>Link do Vídeo:</label>
+        <input type="text" id="url" placeholder="Cole o link do YouTube..." oninput="verificarLink()">
+
+        <div id="info-status"></div>
+
+        <div class="tabs" id="tabs-container" style="display: none;">
+            <button class="tab-btn active" onclick="mudarAba('video')">🎬 Vídeo (MP4)</button>
+            <button class="tab-btn" onclick="mudarAba('audio')">🎵 Áudio (MP3)</button>
+        </div>
+
+        <div id="aba-video" class="tab-content active">
+            <label>Qualidade do Vídeo:</label>
+            <select id="qualidade">
+                <option value="best">Melhor Qualidade (Padrão)</option>
+                <option value="1080">1080p (Full HD)</option>
+                <option value="720">720p (HD)</option>
+                <option value="480">480p</option>
+                <option value="360">360p</option>
+            </select>
+            <button class="btn-download btn-video" onclick="baixar('mp4')">🎬 Baixar Vídeo</button>
+        </div>
+
+        <div id="aba-audio" class="tab-content">
+            <div class="grupo-config">
+                <div>
+                    <label>Formato Áudio:</label>
+                    <select id="formatoAudio">
+                        <option value="mp3">MP3 (Mais compatível)</option>
+                        <option value="m4a">M4A / AAC</option>
+                        <option value="opus">Opus (Alta fidelidade)</option>
+                        <option value="wav">WAV (Sem perdas)</option>
+                    </select>
+                </div>
+                <div>
+                    <label>Bitrate:</label>
+                    <select id="bitrateAudio">
+                        <option value="192k">192 kbps (Recomendado)</option>
+                        <option value="320k">320 kbps (Máxima)</option>
+                        <option value="256k">256 kbps</option>
+                        <option value="128k">128 kbps (Padrão YT)</option>
+                        <option value="64k">64 kbps (Super leve)</option>
+                    </select>
+                </div>
+            </div>
+
+            <button class="btn-download btn-audio" onclick="baixar('audio')">🎵 Baixar Áudio</button>
+        </div>
+
+        <div id="preview">
+            <img id="capa-video" src="" alt="Capa do Vídeo">
+            <h3 id="titulo-video">Carregando...</h3>
+        </div>
+    </div>
+
+    <div id="overlay-download">
+        <div class="status-box">
+            <h3>Processando Download</h3>
+            <div id="status-texto">Preparando...</div>
+            <button id="btn-fechar-overlay" onclick="fecharOverlay()">Fechar</button>
+        </div>
+    </div>
+
+    <script src="./script.js"></script>
+</body>
+
+</html>
